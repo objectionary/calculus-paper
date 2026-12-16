@@ -143,9 +143,9 @@ The \emph{evaluation} function
 \begin{mdframed}
 \begin{gather*}
 \begin{phinoInference}
-  \phinoCondition{ \langle e_1 {,}\; s_2 \rangle = f \lparen [[ B_1, L>f, B_2 ]] {,}\; e {,}\; s_1 \rparen }
+  \phinoCondition{ \langle e_1 {,}\; s_2 \rangle = f \lparen [[ B, L>f ]] {,}\; e {,}\; s_1 \rparen }
   \phinoPremise{ \phinoNormalize{e_1}{n} }
-  \phinoConclusion{ \phinoEvaluate{[[ B_1, L>f, B_2 ]]}{e}{s_1}{n}{s_2} }
+  \phinoConclusion{ \phinoEvaluate{[[ B, L>f ]]}{e}{s_1}{n}{s_2} }
 \end{phinoInference}
 \\
 \begin{phinoInference}
