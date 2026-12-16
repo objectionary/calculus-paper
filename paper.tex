@@ -108,7 +108,7 @@
   \phiq{\phinoNormalize{#3}{#4}}
   \ifblank{#5}{}{ \phiq{\phiText{if} #5} }%
   \\
-  \ifblank{#6}{}{ & \phiq{\phiText{if} #6} \\ }%
+  \ifblank{#6}{}{ & \phiq{\phiText{where} #6} \\ }%
   }
 \newcommand\phinoEvaluate[5]{%
   \langle #1 {,}\; #2 {,}\; #3 \rangle \phiEvaluate{} \langle #4 {,}\; #5 \rangle}
