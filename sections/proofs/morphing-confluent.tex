@@ -7,7 +7,7 @@ Unlike normalization, whose rules may rewrite a redex at any position, morphing
   matches the whole of \(n\) against \(e\) and recurses through its premises on
   determined subterms.
 It therefore suffices to show the rules are deterministic---at most one applies to
-  a pair \((n, e)\), and the one that applies fixes the result---for then the
+  a configuration \((n, e, s_1, \gamma)\), and the one that applies fixes the result---for then the
   relation they define is single-valued, which is the claim.
 Determinism neither needs nor implies termination, so this holds even though
   morphing is partial (\cref{sec:morphing}).
@@ -38,21 +38,22 @@ An application splits two ways on its argument, an exhaustive and disjoint
 
 \emph{The matching rule fixes the result.}
 Its meta-variables are pinned by the term: a formation holds at most one $L$-asset,
-  so \nameref{r:ml} reads the one function of $[[ B ]]$, and the subject and
+  so \nameref{r:ml} reads the one function name of $[[ B ]]$, and the subject and
   attribute of a dispatch, and the subject and argument of an application, are read
   off the syntax.
 Each premise is then a single-valued judgment.
 A normalization premise yields the unique normal form guaranteed by
   \cref{thm:normalization-total,thm:normalization-confluent}.
-The evaluation premise of \nameref{r:ml} calls the function attached to the
-  $L$-asset, which by \cref{sec:evaluation} maps a formation, the universe, and a
-  state deterministically to an expression and a state, and then normalizes that
+The evaluation premise of \nameref{r:ml} calls \(\gamma(f)\) for the name \(f\)
+  attached to the $L$-asset.
+By \cref{sec:evaluation}, this function maps a formation, the universe, and a
+  state deterministically to an expression and a state, and evaluation normalizes that
   expression to a unique normal form.
 Every morphing premise is a shorter derivation, single-valued by the induction
   hypothesis.
 So the rule maps its configuration, state included, to one result.
 
 By induction on the derivation, then, \(\phinoMorph{n}{e}{s_1}{n_2}{s_2}\)
-  determines \(n_2\) and \(s_2\) from \(n\), \(e\), and \(s_1\): a normal form morphs
+  determines \(n_2\) and \(s_2\) from \(n\), \(e\), \(s_1\), and \(\gamma\): a normal form morphs
   to at most one formation or $T$.
 \end{proof}
