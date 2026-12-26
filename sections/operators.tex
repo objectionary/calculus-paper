@@ -18,7 +18,7 @@ Each operator is defined in terms of the reduction semantics introduced earlier
 \makeatother
 \label{r:contextualize}
 
-\begin{definition}[Absolute]
+\begin{definition}
 An expression is \textbf{absolute},
   denoted by \(k\) and ranging over \(\mathcal{K} \subseteq \mathcal{E}\),
   if it is either
@@ -31,8 +31,8 @@ An expression is \textbf{absolute},
   \end{inparaenum}
 \end{definition}
 
-\begin{definition}[Contextualization]
-The \emph{contextualization} function
+\begin{definition}
+The \textbf{contextualization} function
   \(\mathcal{E} \times \mathcal{K} \to \mathcal{E}\),
   denoted as \(\phinoContextualize{e_1}{k}{e_2}\)
   and specified by the rules of \cref{fig:contextualization},
@@ -71,9 +71,9 @@ The notation \(e_1 \phiTransNormalize e_2\) denotes a reflexive transitive
   closure of all reductions, so that there is a possibly empty finite
   sequence of reductions between \(e_1\) and \(e_2\).
 
-\begin{definition}[Normal Form]
+\begin{definition}
 An expression that has no more possible applications of reductions
-  is \emph{irreducible} or a \emph{normal form}, denoted as \(\nf{}_i\)
+  is \textbf{irreducible} or a \textbf{normal form}, denoted as \(\nf{}_i\)
   ranging over \(\mathcal{N} \subseteq \mathcal{E}\).
 \end{definition}
 
@@ -115,7 +115,7 @@ We use Lean4 to automate the proof of \cref{thm:normalization-confluent},
 
 \subsection{Equivalence}\label{sec:equivalence}
 
-\begin{definition}[Equivalence]
+\begin{definition}
 Two expressions are said to be syntactically equivalent or just
   \textbf{equivalent} (denoted by \(\equiv\)) if their normal forms are
   syntactically identical.
@@ -131,8 +131,8 @@ Evaluation, morphing, and dataization take an interpretation \(\gamma\)
   as their fourth argument. Every call to these operators within a derivation
   uses the same \(\gamma\).
 
-\begin{definition}[Evaluation]
-The \emph{evaluation} function
+\begin{definition}
+The \textbf{evaluation} function
   \(\mathcal{B} \times \mathcal{E} \times \mathcal{S} \times \Gamma
     \rightharpoonup \mathcal{N} \times \mathcal{S} \),
   denoted as \(\phinoEvaluate{b}{e}{s_1}{n}{s_2}\)
@@ -175,8 +175,8 @@ Morphing and dataization reach atoms and inherit that partiality,
 
 \subsection{Morphing}\label{sec:morphing}
 
-\begin{definition}[Morphing]
-The \emph{morphing} function
+\begin{definition}
+The \textbf{morphing} function
   \(\mathcal{N} \times \mathcal{E} \times \mathcal{S} \times \Gamma
     \rightharpoonup ( \mathcal{B} \cup \{ \phiTerminal{\bot} \} ) \times \mathcal{S} \),
   denoted as \(\phinoMorph{n_1}{e}{s_1}{n_2}{s_2}\)
@@ -210,8 +210,8 @@ The morphing function is confluent, meaning that
 
 \subsection{Dataization}\label{sec:dataization}
 
-\begin{definition}[Dataization]
-The \emph{dataization} function
+\begin{definition}
+The \textbf{dataization} function
   \(\mathcal{N} \times \mathcal{E} \times \mathcal{S} \times \Gamma
     \rightharpoonup \mathcal{D} \times \mathcal{S}\),
   denoted as \(\phinoDataize{n}{e}{s_1}{\delta}{s_2}\)
@@ -248,7 +248,7 @@ The dataization function is confluent, meaning that
 
 \subsection{Congruence}
 
-\begin{definition}[Congruence]
+\begin{definition}
 Two expressions \(n_1\) and \(n_2\) are said to be behaviorally equivalent
   or \textbf{congruent} (denoted by \(\cong\))
   if for every interpretation \(\gamma\), universe \(e\), and initial state \(s_1\),
