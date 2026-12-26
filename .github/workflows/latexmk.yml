@@ -32,7 +32,7 @@ jobs:
             (curl -fsSL https://deb.nodesource.com/setup_26.x | sh) &&
             apt-get install --yes nodejs &&
             apt-get install --yes openjdk-17-jdk &&
-            wget -q -O /usr/bin/phino http://phino.objectionary.com/releases/ubuntu-24.04/phino-latest &&
+            wget -q -O /usr/bin/phino "http://phino.objectionary.com/releases/ubuntu-24.04/phino-$(cat phino-version.txt)" &&
             chmod a+x /usr/bin/phino &&
             phino --pin-file=phino-version.txt --version &&
             npm install -g eolang &&
