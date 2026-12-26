@@ -111,13 +111,13 @@
   \ifblank{#6}{}{ & \phiq{\phiText{where} #6} \\ }%
   }
 \newcommand\phinoEvaluate[5]{%
-  \langle #1 {,}\; #2 {,}\; #3 \rangle \phiEvaluate{} \langle #4 {,}\; #5 \rangle}
+  \langle #1 {,}\; #2 {,}\; #3 {,}\; \gamma \rangle \phiEvaluate{} \langle #4 {,}\; #5 \rangle}
 \newcommand\phinoNormalize[2]{%
   #1 \phiNormalize{} #2}
 \newcommand\phinoDataize[5]{%
-  \langle #1 {,}\; #2 {,}\; #3 \rangle \phiDataize{} \langle #4 {,}\; #5 \rangle}
+  \langle #1 {,}\; #2 {,}\; #3 {,}\; \gamma \rangle \phiDataize{} \langle #4 {,}\; #5 \rangle}
 \newcommand\phinoMorph[5]{%
-  \langle #1 {,}\; #2 {,}\; #3 \rangle \phiMorph{} \langle #4 {,}\; #5 \rangle}
+  \langle #1 {,}\; #2 {,}\; #3 {,}\; \gamma \rangle \phiMorph{} \langle #4 {,}\; #5 \rangle}
 \newcommand\phinoContextualize[3]{%
   \langle #1 {,}\; #2 \rangle \phiContextualize{} #3}
 

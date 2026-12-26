@@ -127,23 +127,27 @@ Two expressions are said to be syntactically equivalent or just
 \makeatother
 \label{r:evaluate}
 
+Evaluation, morphing, and dataization take an interpretation \(\gamma\)
+  as their fourth argument. Every call to these operators within a derivation
+  uses the same \(\gamma\).
+
 \begin{definition}[Evaluation]
 The \emph{evaluation} function
-  \(\mathcal{B} \times \mathcal{E} \times \mathcal{S}
+  \(\mathcal{B} \times \mathcal{E} \times \mathcal{S} \times \Gamma
     \rightharpoonup \mathcal{N} \times \mathcal{S} \),
   denoted as \(\phinoEvaluate{b}{e}{s_1}{n}{s_2}\)
   and specified by the rules of \cref{fig:evaluation},
   maps an atom \(b\) to \(n\),
-  calling by value the function attached to its $L$-asset
+  calling by value the function \(\gamma(f)\) named by its $L$-asset
   in the universe \(e\),
-  possibly shifting the state \(s_1\) to \(s_2\),
+  possibly shifting the state \(s_1\) to \(s_2\).
 \end{definition}
 
 \begin{figure*}
 \begin{mdframed}
 \begin{gather*}
 \begin{phinoInference}
-  \phinoCondition{ \langle e_1 {,}\; s_2 \rangle = f \lparen [[ B, L>f ]] {,}\; e {,}\; s_1 \rparen }
+  \phinoCondition{ \langle e_1 {,}\; s_2 \rangle = \gamma \lparen f \rparen \lparen [[ B, L>f ]] {,}\; e {,}\; s_1 \rparen }
   \phinoPremise{ \phinoNormalize{e_1}{n} }
   \phinoConclusion{ \phinoEvaluate{[[ B, L>f ]]}{e}{s_1}{n}{s_2} }
 \end{phinoInference}
@@ -158,7 +162,7 @@ The \emph{evaluation} function
 \label{fig:evaluation}
 \end{figure*}
 
-Because the function attached to an atom is arbitrary---its implementation
+Because the function assigned to a name is arbitrary---its implementation
   lies outside the calculus (\cref{sec:foundations})---firing it may run any
   computation, and the calculus cannot guarantee that a datum ever comes back.
 Evaluation is therefore partial on two counts: the call may diverge, as when an
@@ -173,7 +177,7 @@ Morphing and dataization reach atoms and inherit that partiality,
 
 \begin{definition}[Morphing]
 The \emph{morphing} function
-  \(\mathcal{N} \times \mathcal{E} \times \mathcal{S}
+  \(\mathcal{N} \times \mathcal{E} \times \mathcal{S} \times \Gamma
     \rightharpoonup ( \mathcal{B} \cup \{ \phiTerminal{\bot} \} ) \times \mathcal{S} \),
   denoted as \(\phinoMorph{n_1}{e}{s_1}{n_2}{s_2}\)
   and specified by the rules of \cref{fig:morphing},
@@ -200,6 +204,7 @@ Morphing is a partial function, since the atoms it reaches
 
 \begin{theorem}\label{thm:morphing-confluent}
 The morphing function is confluent, meaning that
+  for a fixed universe, initial state, and interpretation,
   every normal form can be morphed to at most one formation or $T$.
 \end{theorem}
 
@@ -207,7 +212,7 @@ The morphing function is confluent, meaning that
 
 \begin{definition}[Dataization]
 The \emph{dataization} function
-  \(\mathcal{N} \times \mathcal{E} \times \mathcal{S}
+  \(\mathcal{N} \times \mathcal{E} \times \mathcal{S} \times \Gamma
     \rightharpoonup \mathcal{D} \times \mathcal{S}\),
   denoted as \(\phinoDataize{n}{e}{s_1}{\delta}{s_2}\)
   and specified by the rules of \cref{fig:dataization},
@@ -235,6 +240,7 @@ At least one rule of \cref{fig:dataization} applies to every normal form except
 
 \begin{theorem}\label{thm:dataization-confluent}
 The dataization function is confluent, meaning that
+  for a fixed universe, initial state, and interpretation,
   every normal form can be dataized to at most one datum.
 \end{theorem}
 
@@ -245,7 +251,8 @@ The dataization function is confluent, meaning that
 \begin{definition}[Congruence]
 Two expressions \(n_1\) and \(n_2\) are said to be behaviorally equivalent
   or \textbf{congruent} (denoted by \(\cong\))
-  if for any state \(s_1\) and any \(e\) their dataizations are either both
+  if for every interpretation \(\gamma\), universe \(e\), and initial state \(s_1\),
+  their dataizations under these same inputs are either both
   undefined, or both defined with the same datum and state,
   i.e. there exist \(\delta\) and \(s_2\) such that:
 \begin{phiquation*}
@@ -254,8 +261,8 @@ Two expressions \(n_1\) and \(n_2\) are said to be behaviorally equivalent
 \end{definition}
 
 Dataization gives the calculus its intended, observational semantics: the
-  meaning of an expression is the datum it computes under a given universe and
-  state, and two objects denote the same behavior exactly when they are
+  meaning of an expression is the datum it computes under a given interpretation, universe,
+  and state, and two objects denote the same behavior exactly when they are
   congruent.
 The reduction rules are sound with respect to this meaning, since equivalent
   expressions are congruent (\(\equiv\) implies \(\cong\))---identical normal

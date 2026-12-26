@@ -21,7 +21,7 @@ The syntax is defined by BNF in \cref{fig:ebnf},
 <\(\varnothing\)-Pair> := <Attribute> "\(\mapsto\)" "\(\varnothing\)" \\
 <\(\tau\)-Pair> := <Attribute> "\(\mapsto\)" <Expression> \\
 <\(\Delta\)-Pair> := "\(\Delta\)" "\(\phiDotted\)" <Data> \\
-<\(\uplambda\)-Pair> := "\(\uplambda\)" "\(\phiDotted\)" <Function> \\
+<\(\uplambda\)-Pair> := "\(\uplambda\)" "\(\phiDotted\)" <Name> \\
 \end{ebnf}
 \end{mdframed}
 \capt{Syntax as a context-free grammar, in BNF.}
@@ -38,7 +38,7 @@ Besides the literals mentioned in the grammar in orange,
       \item a string of lowercase English letters possibly with dashes inside, e.g. \enquote{\ff{price}} or \enquote{\ff{a-car}};
   \end{inparaenum}
   \item \EbnfNonTerminal{Data}: a sequence of bytes in hexadecimal format, e.g. \enquote{\ff{EF-41-5C}} is a sequence of three bytes, \enquote{\ff{42-}} is a one-byte sequence (with a trailing dash to avoid confusion with integers), and \enquote{\ff{-{}-}} (double dash) is an empty sequence of bytes;
-  \item \EbnfNonTerminal{Function}: a string of English letters and numbers where the first symbol is an uppercase letter, e.g. \enquote{\ff{Sqrt}} or \enquote{\ff{F1}}.
+  \item \EbnfNonTerminal{Name}: a string of English letters and numbers where the first symbol is an uppercase letter, e.g. \enquote{\ff{Sqrt}} or \enquote{\ff{F1}}.
 \end{itemize}
 
 \Cref{tab:sugar} shows all possible syntax sugar.
