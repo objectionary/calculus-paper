@@ -32,6 +32,14 @@ These systems show that object features can be encoded on a functional core,
   treating the object rather than the function as its single primitive,
   so that dispatch and decoration are native constructs rather than encodings.
 
+\citet{kudasov2022formalizing} formalized an earlier version of \phic{},
+  proved confluence, and sketched an embedding of the untyped
+  \(\lambda\)-calculus to establish Turing completeness.
+Their indexed locators refer to enclosing objects by depth.
+In our formulation, \(\phiTerminal{\upxi}\) denotes the current formation,
+  and dispatch on the $^$ attribute retrieves its parent
+  (\cref{sec:foundations,sec:contextualization}).
+
 Earlier, \citet{honda1991object} combined OOP and \(\pi\)-calculus in order
   to introduce object calculus for asynchronous communication,
   which was further referenced by~\citet{jones1993pi} in their work
