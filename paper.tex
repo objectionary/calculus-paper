@@ -110,14 +110,16 @@
   \\
   \ifblank{#6}{}{ & \phiq{\phiText{where} #6} \\ }%
   }
-\newcommand\phinoEvaluate[5]{%
-  \langle #1 {,}\; #2 {,}\; #3 {,}\; \gamma \rangle \phiEvaluate{} \langle #4 {,}\; #5 \rangle}
+\newcommand\phinoEvaluate[6]{%
+  \langle #1 {,}\; #2 {,}\; #3 {,}\; #4 \rangle \phiEvaluate{} \langle #5 {,}\; #6 \rangle}
 \newcommand\phinoNormalize[2]{%
   #1 \phiNormalize{} #2}
-\newcommand\phinoDataize[5]{%
-  \langle #1 {,}\; #2 {,}\; #3 {,}\; \gamma \rangle \phiDataize{} \langle #4 {,}\; #5 \rangle}
-\newcommand\phinoMorph[5]{%
-  \langle #1 {,}\; #2 {,}\; #3 {,}\; \gamma \rangle \phiMorph{} \langle #4 {,}\; #5 \rangle}
+\newcommand\phinoNormalForm[2]{%
+  #1 \phiTransNormalize{} #2}
+\newcommand\phinoDataize[6]{%
+  \langle #1 {,}\; #2 {,}\; #3 {,}\; #4 \rangle \phiDataize{} \langle #5 {,}\; #6 \rangle}
+\newcommand\phinoMorph[6]{%
+  \langle #1 {,}\; #2 {,}\; #3 {,}\; #4 \rangle \phiMorph{} \langle #5 {,}\; #6 \rangle}
 \newcommand\phinoContextualize[3]{%
   \langle #1 {,}\; #2 \rangle \phiContextualize{} #3}
 
@@ -142,10 +144,10 @@
   {\begin{phinoInference}}
   {\end{phinoInference}}
 \newenvironment{phinoMorphingInference}
-  {\begin{phinoInference}}
+  {\let\phinoNormalize\phinoNormalForm\begin{phinoInference}}
   {\end{phinoInference}}
 \newenvironment{phinoDataizationInference}
-  {\begin{phinoInference}}
+  {\let\phinoNormalize\phinoNormalForm\begin{phinoInference}}
   {\end{phinoInference}}
 \newenvironment{phinoInference}{%
   \global\let\phino@name\@empty

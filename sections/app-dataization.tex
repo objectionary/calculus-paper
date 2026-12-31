@@ -23,14 +23,14 @@ The evaluations of \texttt{Fn1} and \texttt{Fn2} are defined as follows:
 \begin{align*}
 \adjustbox{max width=\linewidth,margin=0em .3em}{%
   \text{\texttt{Fn1}:}\;%
-  \ensuremath{\infer{\text{\phiq{\phinoEvaluate{b}{e}{s}{ n_3 }{s}}}}{%
-    \infer[\;\text{if}\;\text{\phiq{\delta = \delta_1 \times \delta_2}}]{\text{\phiq{\phinoNormalize{ e.number( @ -> e.bytes( @ -> [[ D> \delta ]] ) ) }{ n_3 }}}}{%
-      \infer{\text{\phiq{\phinoDataize{n_1}{e}{s}{\delta_1}{s}}}}{%
-        \text{\phiq{\phinoNormalize{b.^}{n_1}}}%
+  \ensuremath{\infer{\text{\phiq{\phinoEvaluate{b}{e}{s}{\gamma}{ n_3 }{s}}}}{%
+    \infer[\;\text{if}\;\text{\phiq{\delta = \delta_1 \times \delta_2}}]{\text{\phiq{\phinoNormalForm{ e.number( @ -> e.bytes( @ -> [[ D> \delta ]] ) ) }{ n_3 }}}}{%
+      \infer{\text{\phiq{\phinoDataize{n_1}{e}{s}{\gamma}{\delta_1}{s}}}}{%
+        \text{\phiq{\phinoNormalForm{b.^}{n_1}}}%
       }%
       &
-      \infer{\text{\phiq{\phinoDataize{n_2}{e}{s}{\delta_2}{s}}}}{%
-        \text{\phiq{\phinoNormalize{b.|x|}{n_2}}}%
+      \infer{\text{\phiq{\phinoDataize{n_2}{e}{s}{\gamma}{\delta_2}{s}}}}{%
+        \text{\phiq{\phinoNormalForm{b.|x|}{n_2}}}%
       }%
     }%
   }}%
@@ -38,14 +38,14 @@ The evaluations of \texttt{Fn1} and \texttt{Fn2} are defined as follows:
 \\
 \adjustbox{max width=\linewidth,margin=0em .3em}{%
   \text{\texttt{Fn2}:}\;%
-  \ensuremath{\infer{\text{\phiq{\phinoEvaluate{b}{e}{s}{ n_3 }{s}}}}{%
-    \infer[\;\text{if}\;\text{\phiq{\delta = \delta_1 + \delta_2}}]{\text{\phiq{\phinoNormalize{ e.number( @ -> e.bytes( @ -> [[ D> \delta ]] ) ) }{ n_3 }}}}{%
-      \infer{\text{\phiq{\phinoDataize{n_1}{e}{s}{\delta_1}{s}}}}{%
-        \text{\phiq{\phinoNormalize{b.^}{n_1}}}%
+  \ensuremath{\infer{\text{\phiq{\phinoEvaluate{b}{e}{s}{\gamma}{ n_3 }{s}}}}{%
+    \infer[\;\text{if}\;\text{\phiq{\delta = \delta_1 + \delta_2}}]{\text{\phiq{\phinoNormalForm{ e.number( @ -> e.bytes( @ -> [[ D> \delta ]] ) ) }{ n_3 }}}}{%
+      \infer{\text{\phiq{\phinoDataize{n_1}{e}{s}{\gamma}{\delta_1}{s}}}}{%
+        \text{\phiq{\phinoNormalForm{b.^}{n_1}}}%
       }%
       &
-      \infer{\text{\phiq{\phinoDataize{n_2}{e}{s}{\delta_2}{s}}}}{%
-        \text{\phiq{\phinoNormalize{b.|x|}{n_2}}}%
+      \infer{\text{\phiq{\phinoDataize{n_2}{e}{s}{\gamma}{\delta_2}{s}}}}{%
+        \text{\phiq{\phinoNormalForm{b.|x|}{n_2}}}%
       }%
     }%
   }}%

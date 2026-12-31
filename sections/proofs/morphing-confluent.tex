@@ -2,58 +2,41 @@
 % SPDX-License-Identifier: MIT
 
 \begin{proof}[Proof of \cref{thm:morphing-confluent}]
-Unlike normalization, whose rules may rewrite a redex at any position, morphing
-  acts only at the root of its argument \(n\): every rule of \cref{fig:morphing}
-  matches the whole of \(n\) against \(e\) and recurses through its premises on
-  determined subterms.
-It therefore suffices to show the rules are deterministic---at most one applies to
-  a configuration \((n, e, s_1, \gamma)\), and the one that applies fixes the result---for then the
-  relation they define is single-valued, which is the claim.
-Determinism neither needs nor implies termination, so this holds even though
-  morphing is partial (\cref{sec:morphing}).
+Fix the universe, initial state, and interpretation, and compare two finite
+  derivations with the same input normal form.
+We induct on the height of the first derivation.
 
-\emph{At most one rule matches.}
-By the grammar of \cref{fig:ebnf}, \(n\) is a locator ($Q$ or \(\phiTerminal{\upxi}\)),
-  the terminator $T$, a formation, a dispatch, or an application, and its outermost
-  constructor already separates most rules.
-For $T$ only \nameref{r:dead} matches and for \(\phiTerminal{\upxi}\) only
-  \nameref{r:xi}.
-For $Q$ the universe decides: \nameref{r:universe} requires $e \neq Q$ and
-  \nameref{r:mg} requires $e = Q$, so exactly one fits a given \(e\).
-A formation $[[ B ]]$ with no head operation matches only \nameref{r:mf}.
-A dispatch $m.\tau$ is shared by \nameref{r:ml}, \nameref{r:mphi}, and
-  \nameref{r:md}, which their conditions render disjoint: \nameref{r:md} demands a
-  non-formation subject (\(\phinoNotFormation{m}\)), whereas \nameref{r:ml} and
-  \nameref{r:mphi} take a formation one, and among those \nameref{r:ml} requires an
-  $L$-asset while \nameref{r:mphi} forbids one ($L \notin B$).
-The formation-headed dispatches left over---a subject with neither an $L$-asset nor
-  an $@$-attribute, or one already binding \(\tau\)---match no rule, but they are
-  never normal forms: normalization reduces them by \nameref{r:stop} or
-  \nameref{r:dot} (\cref{sec:normalization}), and morphing is only ever applied to a
-  normal form, so it never meets them.
-An application splits two ways on its argument, an exhaustive and disjoint
-  partition: absolute or not (\(a \in \mathcal{K}\) for \nameref{r:ma},
-  \(a \notin \mathcal{K}\) for \nameref{r:mad}), and every argument falls in
-  one class.
+The input's outer constructor determines the rule for $T$, a formation, or
+  the current locator, namely \nameref{r:dead}, \nameref{r:mf}, or \nameref{r:xi}.
+For $Q$, the universe determines whether \nameref{r:mg} or
+  \nameref{r:universe} applies.
+For an application, the argument determines whether \nameref{r:ma} or
+  \nameref{r:mad} applies, according to whether it is absolute.
 
-\emph{The matching rule fixes the result.}
-Its meta-variables are pinned by the term: a formation holds at most one $L$-asset,
-  so \nameref{r:ml} reads the one function name of $[[ B ]]$, and the subject and
-  attribute of a dispatch, and the subject and argument of an application, are read
-  off the syntax.
-Each premise is then a single-valued judgment.
-A normalization premise yields the unique normal form guaranteed by
+For a dispatch with a non-formation receiver, only \nameref{r:md} can apply.
+For a formation receiver with the requested attribute filled, only
+  \nameref{r:dot} can apply.
+Its condition holds because \nameref{r:dl} excludes formations with both
+  assets from normal forms.
+A void requested attribute would enable \nameref{r:null} and hence cannot
+  occur in this case.
+If the attribute is absent, \nameref{r:ml} requires an $L$-asset and
+  \nameref{r:mphi} requires an $@$-attribute and no $L$-asset.
+Without either key, \nameref{r:stop} applies in normalization.
+An absent parent attribute also enables \nameref{r:norho} in normalization.
+Thus the two morphing derivations must use the same rule.
+
+The outer expression and the rule determine the inputs to its first premise.
+For \nameref{r:dot}, unique keys determine both the attached expression and
+  the formation with its binding removed.
+Contextualization yields a unique result by \cref{thm:contextualization-total},
+  and normalization yields a unique normal form by
   \cref{thm:normalization-total,thm:normalization-confluent}.
-The evaluation premise of \nameref{r:ml} calls \(\gamma(f)\) for the name \(f\)
-  attached to the $L$-asset.
-By \cref{sec:evaluation}, this function maps a formation, the universe, and a
-  state deterministically to an expression and a state, and evaluation normalizes that
-  expression to a unique normal form.
-Every morphing premise is a shorter derivation, single-valued by the induction
-  hypothesis.
-So the rule maps its configuration, state included, to one result.
-
-By induction on the derivation, then, \(\phinoMorph{n}{e}{s_1}{n_2}{s_2}\)
-  determines \(n_2\) and \(s_2\) from \(n\), \(e\), \(s_1\), and \(\gamma\): a normal form morphs
-  to at most one formation or $T$.
+Evaluation, used by \nameref{r:ml}, applies the uniquely named function with
+  the given state and normalizes its result, whenever the call returns.
+Each morphing premise has a shorter derivation, so equal inputs give equal
+  outputs and states by the induction hypothesis.
+Processing the premises in order therefore gives the same inputs to each
+  subsequent premise in both derivations, including the state passed to it.
+The conclusion gives the same formation or $T$ and the same final state.
 \end{proof}

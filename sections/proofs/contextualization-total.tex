@@ -4,7 +4,7 @@
 \begin{proof}[Proof of \cref{thm:contextualization-total}]
 Fix an absolute \(k\) and argue by structural induction on the expression \(e\),
   establishing at once that a derivation of \(\phinoContextualize{e}{k}{e_1}\)
-  exists for some \(e_1\) and that it is finite.
+  exists, has a unique result \(e_1\), and is finite.
 By the grammar of \cref{fig:ebnf} an expression is a locator ($Q$ or
   \(\phiTerminal{\upxi}\)), a terminator $T$, a formation, a dispatch, or an
   application, and its outermost constructor tells these cases apart.
@@ -18,10 +18,10 @@ For $Q$, \(\phiTerminal{\upxi}\), $T$ and a formation $[[ B ]]$
 A dispatch $e_1.\tau$ selects \nameref{r:cd}, whose single premise
   contextualizes the subject \(e_1\); an application $e_1( \tau -> e_2 )$ selects \nameref{r:ca}, whose two premises
   contextualize \(e_1\) and \(e_2\).
-Every premise is a strict subexpression of its conclusion, so by the induction
-  hypothesis each has a finite derivation and a result, and the chosen rule
-  assembles them into a finite derivation of the whole; the argument \(k\) is
-  copied wholesale at \nameref{r:cxi} and never traversed.
+Each premise contextualizes a strict subexpression of the input, so the
+  induction hypothesis gives a finite derivation and a unique result for it.
+The chosen rule assembles those results into a unique result for the whole.
+\nameref{r:cxi} copies \(k\) without traversing it.
 The recursion therefore follows the finite syntax tree and every rule is defined
   on its case, so contextualization is total on \(\mathcal{E} \times \mathcal{K}\)
   and each derivation terminates.

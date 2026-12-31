@@ -2,7 +2,42 @@
 % SPDX-License-Identifier: MIT
 
 \begin{proof}[Proof of \cref{thm:normalization-confluent}]
-We have proved this property mechanically in Lean~4,
-  with the proof available in a public
-  GitHub repository\footnote{\url{https://github.com/objectionary/proof}}.
+By \cref{thm:normalization-total}, it suffices to show that any two
+  single-step reductions from the same expression can be joined.
+We compare the positions of their redexes in the syntax tree.
+
+Reductions at disjoint positions commute.
+At the same position, the rules are distinguished by the outer constructor,
+  the receiver, and whether the selected binding is absent, void, or filled.
+In particular, an application to an ordinary attribute of a formation can
+  use \nameref{r:miss}, \nameref{r:copy}, or \nameref{r:over}, respectively,
+  and an application to the parent attribute can use \nameref{r:skip},
+  \nameref{r:copy}, or \nameref{r:stay}, respectively.
+\nameref{r:copy} also requires an absolute argument.
+Unique binding keys fix the result of each rule, up to binding order.
+The only overlap between distinct rules at the same position is
+  \nameref{r:norho} with \nameref{r:stop}, which both yield $T$.
+
+For nested positions, first suppose the inner step is in an expression
+  bound in the outer redex or used as its application argument.
+It preserves binding keys and the distinction between void and filled
+  bindings, as well as absoluteness when this is required by \nameref{r:copy}.
+Indeed, reduction within an absolute expression either stays inside a
+  formation or replaces a redex by $T$ or a formation, all of which are
+  absolute at the replaced position.
+Thus the outer rule still applies after the inner step.
+Applying the outer rule first either discards the inner redex or retains
+  one occurrence of it, possibly in the filled binding of \nameref{r:copy}.
+In the first case the outer step already gives the common result, and in the
+  second case reducing the retained occurrence gives it.
+
+The remaining nested case is an inner \nameref{r:dl} step at the root of
+  the formation that is the outer redex's receiver.
+Taking the inner step first makes the receiver $T$, and
+  \nameref{r:dc} or \nameref{r:dd} then collapses the whole redex to $T$.
+Taking the outer step first either yields $T$ directly or preserves both
+  assets under \nameref{r:copy}, \nameref{r:skip}, or \nameref{r:stay},
+  in which case \nameref{r:dl} yields $T$.
+These cases exhaust the overlaps, establishing local confluence.
+Termination and local confluence give confluence by Newman's lemma.
 \end{proof}
